@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hệ Thống Cửa Hàng - Jollibee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --red: #d30d2b;
+        --dark-red: #be122c;
+        --yellow: #ffc107;
+        --black: #1a1a1a;
+        --white: #ffffff;
+        --bg: #f8f9fa;
+        --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: #333;
+        overflow: hidden; /* Giữ trang không bị cuộn thừa */
+      }
+
+      /* === HEADER ĐỒNG BỘ === */
+      header {
+        background-color: var(--red);
+        padding: 15px 10%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo img {
+        height: 55px;
+      }
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 10px;
+      }
+      .nav-link {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 900;
+        font-size: 14px;
+        padding: 10px 20px;
+        border-radius: 50px;
+        transition: var(--transition);
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        background: white;
+        color: var(--red);
+      }
+
+      /* === LAYOUT CỬA HÀNG HIỆN ĐẠI === */
+      .store-wrapper {
+        display: flex;
+        height: calc(100vh - 85px); /* Chiều cao tràn màn hình trừ header */
+      }
+
+      /* Sidebar bên trái */
+      .store-sidebar {
+        width: 400px;
+        background: var(--black);
+        color: white;
+        padding: 30px;
+        overflow-y: auto;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .store-sidebar h2 {
+        color: var(--red);
+        font-weight: 900;
+        font-size: 24px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+      }
+
+      .filter-select {
+        width: 100%;
+        padding: 15px;
+        border-radius: 15px;
+        border: 1px solid #333;
+        background: #222;
+        color: white;
+        font-weight: bold;
+        outline: none;
+        cursor: pointer;
+        margin-bottom: 10px;
+      }
+
+      /* Store Card */
+      .store-list {
+        flex: 1;
+      }
+      .store-card {
+        background: #252525;
+        padding: 20px;
+        border-radius: 20px;
+        margin-bottom: 15px;
+        cursor: pointer;
+        transition: var(--transition);
+        border: 2px solid transparent;
+      }
+      .store-card:hover,
+      .store-card.active {
+        background: #333;
+        border-color: var(--red);
+        transform: scale(1.02);
+      }
+      .store-card h3 {
+        font-size: 16px;
+        font-weight: 900;
+        color: var(--yellow);
+        margin-bottom: 8px;
+      }
+      .store-card p {
+        font-size: 13px;
+        color: #bbb;
+        margin-bottom: 5px;
+      }
+      .store-card .status {
+        display: inline-block;
+        font-size: 11px;
+        background: #1a4d2e;
+        color: #2ecc71;
+        padding: 3px 10px;
+        border-radius: 10px;
+        font-weight: bold;
+        margin-top: 10px;
+      }
+
+      /* Khu vực bản đồ - TO VÀ RỘNG */
+      .map-section {
+        flex: 1;
+        height: 100%;
+        background: #eee;
+        position: relative;
+      }
+      .map-container {
+        width: 100%;
+        height: 100%;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      /* Tùy chỉnh thanh cuộn */
+      .store-sidebar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .store-sidebar::-webkit-scrollbar-thumb {
+        background: #444;
+        border-radius: 10px;
+      }
+
+      /* Responsive cho điện thoại */
+      @media (max-width: 992px) {
+        body {
+          overflow: auto;
+        }
+        .store-wrapper {
+          flex-direction: column;
+          height: auto;
+        }
+        .store-sidebar {
+          width: 100%;
+          height: 500px;
+        }
+        .map-section {
+          height: 400px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <div class="logo">
+          <a href="index.html"><img src="images/logo.png" alt="Jollibee" /></a>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html" class="nav-link">TRANG CHỦ</a></li>
+            <li><a href="thucdon.html" class="nav-link">THỰC ĐƠN</a></li>
+            <li><a href="khuyenmai.html" class="nav-link">KHUYẾN MÃI</a></li>
+            <li><a href="dichvu.html" class="nav-link">DỊCH VỤ</a></li>
+            <li><a href="cuahang.html" class="nav-link active">CỬA HÀNG</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="store-wrapper">
+      <aside class="store-sidebar">
+        <h2>Hệ thống cửa hàng</h2>
+
+        <div class="store-filter">
+          <select class="filter-select">
+            <option>TP. Hồ Chí Minh</option>
+            <option>Hà Nội</option>
+            <option>Đà Nẵng</option>
+          </select>
+          <select class="filter-select">
+            <option>Tất cả Quận/Huyện</option>
+            <option>Quận 1</option>
+            <option>Quận 7</option>
+            <option>Bình Chánh</option>
+          </select>
+        </div>
+
+        <div class="store-list" id="store-list">
+          <div
+            class="store-card active"
+            onclick="
+              selectStore(
+                this,
+                'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.95441584908!2d106.6756613148004!3d10.738002392347498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f026047719f%3A0x63353982489d2861!2sJollibee%20Ph%E1%BA%A1m%20H%C3%B9ng!5e0!3m2!1svi!2s!4v1648000000000!5m2!1svi!2s',
+              )
+            "
+          >
+            <h3>JOLLIBEE PHẠM HÙNG</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> C6/27 Phạm Hùng, Bình Chánh,
+              TP.HCM
+            </p>
+            <p><i class="fas fa-phone"></i> 1900 1533</p>
+            <span class="status">ĐANG MỞ CỬA</span>
+          </div>
+
+          <div
+            class="store-card"
+            onclick="
+              selectStore(
+                this,
+                'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.509743779262!2d106.69085521480073!3d10.772239692324393!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f1638663b6b%3A0x933010b915647565!2sJollibee%20Tr%E1%BA%A7n%20H%C6%B0ng%20%C4%90%E1%BA%A1o!5e0!3m2!1svi!2s!4v1648000000001!5m2!1svi!2s',
+              )
+            "
+          >
+            <h3>JOLLIBEE TRẦN HƯNG ĐẠO</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> 354 Trần Hưng Đạo, Quận 5,
+              TP.HCM
+            </p>
+            <p><i class="fas fa-phone"></i> 1900 1533</p>
+            <span class="status">ĐANG MỞ CỬA</span>
+          </div>
+
+          <div
+            class="store-card"
+            onclick="
+              selectStore(
+                this,
+                'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.923414561081!2d106.7203673148004!3d10.732731192351052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f7902d33867%3A0xd3b3491d908e2f9d!2sJollibee%20Nguy%E1%BB%85n%20Th%E1%BB%8B%20Th%E1%BA%ADp!5e0!3m2!1svi!2s!4v1648000000002!5m2!1svi!2s',
+              )
+            "
+          >
+            <h3>JOLLIBEE NGUYỄN THỊ THẬP</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> 505 Nguyễn Thị Thập, Quận 7,
+              TP.HCM
+            </p>
+            <p><i class="fas fa-phone"></i> 1900 1533</p>
+            <span class="status">ĐANG MỞ CỬA</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="map-section">
+        <div class="map-container">
+          <iframe
+            id="google-map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.95441584908!2d106.6756613148004!3d10.738002392347498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f026047719f%3A0x63353982489d2861!2sJollibee%20Ph%E1%BA%A1m%20H%C3%B9ng!5e0!3m2!1svi!2s!4v1648000000000!5m2!1svi!2s"
+            allowfullscreen=""
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function selectStore(element, mapUrl) {
+        // Cập nhật trạng thái Active cho Card
+        document.querySelectorAll(".store-card").forEach((card) => {
+          card.classList.remove("active");
+        });
+        element.classList.add("active");
+
+        // Cập nhật URL bản đồ để thay đổi vị trí
+        document.getElementById("google-map").src = mapUrl;
+
+        console.log("Đã chuyển sang: " + element.querySelector("h3").innerText);
+      }
+    </script>
+  </body>
+</html>

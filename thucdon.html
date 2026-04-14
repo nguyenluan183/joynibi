@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thực Đơn - Jollibee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --red: #d30d2b;
+        --dark-red: #be122c;
+        --yellow: #ffc107;
+        --white: #ffffff;
+        --bg: #f8f9fa;
+        --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+      body {
+        background-color: var(--bg);
+        color: #333;
+      }
+
+      /* === HEADER === */
+      header {
+        background-color: var(--red);
+        padding: 15px 10%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo img {
+        height: 60px;
+      }
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 10px;
+      }
+      .nav-link {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 900;
+        font-size: 14px;
+        padding: 10px 20px;
+        border-radius: 50px;
+        transition: var(--transition);
+        text-transform: uppercase;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        background-color: var(--white);
+        color: var(--red);
+      }
+
+      /* === LAYOUT === */
+      .menu-wrapper {
+        display: flex;
+        max-width: 1300px;
+        margin: 40px auto;
+        gap: 30px;
+        padding: 0 20px;
+      }
+      .menu-sidebar {
+        width: 280px;
+        position: sticky;
+        top: 110px;
+        height: fit-content;
+        background: var(--white);
+        border-radius: 30px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+      .menu-sidebar h3 {
+        color: var(--red);
+        font-weight: 900;
+        margin-bottom: 20px;
+        border-bottom: 3px solid var(--yellow);
+        display: inline-block;
+      }
+      .menu-sidebar li {
+        padding: 15px 20px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        border-radius: 15px;
+        transition: var(--transition);
+        font-weight: 700;
+        color: #555;
+        list-style: none;
+      }
+      .menu-sidebar li:hover {
+        background-color: #fff0f1;
+        color: var(--red);
+        transform: translateX(5px);
+      }
+
+      .menu-main {
+        flex: 1;
+      }
+      .search-container {
+        background: var(--white);
+        padding: 10px;
+        border-radius: 50px;
+        margin-bottom: 30px;
+        display: flex;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        border: 2px solid transparent;
+      }
+      .search-container input {
+        flex: 1;
+        padding: 15px 25px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        background: transparent;
+      }
+      .search-container button {
+        background: var(--red);
+        color: var(--white);
+        border: none;
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+      }
+
+      .category-title {
+        font-size: 26px;
+        font-weight: 900;
+        color: var(--red);
+        margin-bottom: 25px;
+        padding-left: 15px;
+        border-left: 6px solid var(--yellow);
+        text-transform: uppercase;
+      }
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 25px;
+        margin-bottom: 50px;
+      }
+
+      .product-card {
+        background: var(--white);
+        border-radius: 30px;
+        overflow: hidden;
+        transition: var(--transition);
+        border: 1px solid #f0f0f0;
+        text-align: center;
+        padding-bottom: 25px;
+      }
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      }
+      .img-box {
+        width: 100%;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fdfdfd;
+      }
+      .img-box img {
+        max-width: 80%;
+        transition: 0.3s;
+      }
+      .product-info h3 {
+        font-size: 17px;
+        font-weight: 700;
+        margin: 15px 0 10px;
+        height: 40px;
+        padding: 0 10px;
+      }
+      .price {
+        color: var(--red);
+        font-weight: 900;
+        font-size: 20px;
+        margin-bottom: 15px;
+      }
+
+      .buy-btn {
+        background: var(--yellow);
+        color: var(--red);
+        border: none;
+        padding: 12px 25px;
+        border-radius: 50px;
+        font-weight: 900;
+        cursor: pointer;
+        width: 85%;
+        transition: 0.3s;
+      }
+      .buy-btn:hover {
+        background-color: var(--red);
+        color: var(--white);
+      }
+
+      /* GIỎ HÀNG FLOATING */
+      .cart-summary-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: var(--yellow);
+        color: var(--red);
+        padding: 18px 30px;
+        border-radius: 50px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        font-weight: 900;
+        cursor: pointer;
+        z-index: 999;
+        border: 2px solid var(--white);
+        text-decoration: none;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <div class="logo">
+          <a href="index.html"><img src="images/logo.png" alt="Logo" /></a>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html" class="nav-link">TRANG CHỦ</a></li>
+            <li><a href="thucdon.html" class="nav-link active">THỰC ĐƠN</a></li>
+            <li><a href="khuyenmai.html" class="nav-link">Khuyến Mãi</a></li>
+            <li><a href="dichvu.html" class="nav-link">DỊCH VỤ</a></li>
+            <li><a href="cuahang.html" class="nav-link">Cửa Hàng</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="menu-wrapper">
+      <aside class="menu-sidebar">
+        <h3>DANH MỤC</h3>
+        <ul>
+          <li onclick="scrollToCategory('combo')">Combo Ưu Đãi</li>
+          <li onclick="scrollToCategory('ga-ran')">Gà Giòn Vui Vẻ</li>
+          <li onclick="scrollToCategory('nuoc')">Thức Uống</li>
+          <li onclick="scrollToCategory('mon-cay')">Món Cay Đặc Biệt</li>
+        </ul>
+      </aside>
+
+      <div class="menu-main">
+        <div class="search-container">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Hôm nay bạn muốn ăn gì?"
+            onkeyup="searchFood()"
+          />
+          <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <section id="combo" class="category-section">
+          <h2 class="category-title">Combo Ưu Đãi</h2>
+          <div class="product-grid">
+            <div class="product-card">
+              <div class="img-box">
+                <img src="images/capdoi.png" alt="Combo" />
+              </div>
+              <div class="product-info">
+                <h3>Combo Cặp Đôi Ăn Ý</h3>
+                <p class="price">145.000đ</p>
+                <button
+                  class="buy-btn"
+                  onclick="addToCart('Combo Cặp Đôi Ăn Ý', 145000)"
+                >
+                  MUA NGAY
+                </button>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="img-box">
+                <img src="images/motminhanngon.webp" alt="Combo" />
+              </div>
+              <div class="product-info">
+                <h3>Combo Một Mình Ăn No</h3>
+                <p class="price">78.000đ</p>
+                <button
+                  class="buy-btn"
+                  onclick="addToCart('Combo Một Mình Ăn No', 78000)"
+                >
+                  MUA NGAY
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="ga-ran" class="category-section">
+          <h2 class="category-title">Gà Giòn Vui Vẻ</h2>
+          <div class="product-grid">
+            <div class="product-card">
+              <div class="img-box"><img src="images/1ga.jpg" alt="Gà" /></div>
+              <div class="product-info">
+                <h3>1 Miếng Gà Giòn</h3>
+                <p class="price">33.000đ</p>
+                <button
+                  class="buy-btn"
+                  onclick="addToCart('1 Miếng Gà Giòn', 33000)"
+                >
+                  MUA NGAY
+                </button>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="img-box"><img src="images/4ga.jpg" alt="Gà" /></div>
+              <div class="product-info">
+                <h3>4 Miếng Gà Giòn</h3>
+                <p class="price">126.000đ</p>
+                <button
+                  class="buy-btn"
+                  onclick="addToCart('4 Miếng Gà Giòn', 126000)"
+                >
+                  MUA NGAY
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="nuoc" class="category-section">
+          <h2 class="category-title">Thức Uống</h2>
+          <div class="product-grid">
+            <div class="product-card">
+              <div class="img-box">
+                <img src="images/pepsi.jpg" alt="Pepsi" />
+              </div>
+              <div class="product-info">
+                <h3>Pepsi Cỡ Vừa</h3>
+                <p class="price">15.000đ</p>
+                <button
+                  class="buy-btn"
+                  onclick="addToCart('Pepsi Cỡ Vừa', 15000)"
+                >
+                  MUA NGAY
+                </button>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="img-box">
+                <img src="images/trachanh.webp" alt="Trà Chanh" />
+              </div>
+              <div class="product-info">
+                <h3>Trà Chanh Hạt Chia</h3>
+                <p class="price">15.000đ</p>
+                <button
+                  class="buy-btn"
+                  onclick="addToCart('Trà Chanh Hạt Chia', 15000)"
+                >
+                  MUA NGAY
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="mon-cay" class="category-section">
+          <h2 class="category-title">Món Cay Đặc Biệt</h2>
+          <div class="product-grid">
+            <div class="product-card">
+              <div class="img-box">
+                <img src="images/gacay.jpg" alt="Gà Cay" />
+              </div>
+              <div class="product-info">
+                <h3>Gà Giòn Cay Nồng</h3>
+                <p class="price">45.000đ</p>
+                <button
+                  class="buy-btn"
+                  onclick="addToCart('Gà Giòn Cay Nồng', 45000)"
+                >
+                  MUA NGAY
+                </button>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="img-box">
+                <img src="images/mysotcayvua.png" alt="Mỳ Cay" />
+              </div>
+              <div class="product-info">
+                <h3>Mỳ Ý Sốt Cay Vừa</h3>
+                <p class="price">40.000đ</p>
+                <button
+                  class="buy-btn"
+                  onclick="addToCart('Mỳ Ý Sốt Cay Vừa', 40000)"
+                >
+                  MUA NGAY
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <a href="cart.html" class="cart-summary-btn">
+      <i class="fas fa-shopping-cart"></i> GIỎ HÀNG:
+      <span id="cart-total">0đ</span>
+    </a>
+
+    <script>
+      // 1. Khởi tạo giỏ hàng
+      let cart = JSON.parse(localStorage.getItem("jollibeeCart")) || [];
+
+      function updateCartUI() {
+        let total = cart.reduce((sum, item) => sum + item.price, 0);
+        document.getElementById("cart-total").innerText =
+          total.toLocaleString() + "đ";
+      }
+
+      function addToCart(name, price) {
+        cart.push({ name, price });
+        localStorage.setItem("jollibeeCart", JSON.stringify(cart));
+        updateCartUI();
+
+        // Hiệu ứng thông báo xịn
+        const toast = document.createElement("div");
+        toast.innerHTML = `Đã thêm <b>${name}</b> vào giỏ!`;
+        toast.style.cssText =
+          "position:fixed; top:100px; right:20px; background:#2ecc71; color:white; padding:15px 25px; border-radius:10px; z-index:2000; box-shadow:0 5px 15px rgba(0,0,0,0.2); animation: slideIn 0.5s forwards";
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+      }
+
+      // 2. Các hàm bổ trợ cũ (Scroll & Search)
+      function scrollToCategory(id) {
+        const element = document.getElementById(id);
+        if (element) {
+          const headerOffset = 100;
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition =
+            elementPosition + window.pageYOffset - headerOffset;
+          window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+        }
+      }
+
+      function searchFood() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let cards = document.getElementsByClassName("product-card");
+        let sections = document.getElementsByClassName("category-section");
+
+        for (let card of cards) {
+          let title = card.querySelector("h3").innerText.toLowerCase();
+          card.classList.toggle("hidden", !title.includes(input));
+        }
+
+        for (let section of sections) {
+          let visibleCards = section.querySelectorAll(
+            ".product-card:not(.hidden)",
+          );
+          section.classList.toggle("hidden", visibleCards.length === 0);
+        }
+      }
+
+      // Load dữ liệu khi mở trang
+      window.onload = updateCartUI;
+    </script>
+
+    <style>
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+    </style>
+  </body>
+</html>

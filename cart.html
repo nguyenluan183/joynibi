@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giỏ Hàng Của Bạn - Jollibee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --red: #d30d2b;
+        --dark-red: #be122c;
+        --yellow: #ffc107;
+        --white: #ffffff;
+        --bg: #f8f9fa;
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+      body {
+        background-color: var(--bg);
+        color: #333;
+      }
+
+      /* === HEADER === */
+      header {
+        background-color: var(--red);
+        padding: 15px 10%;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo img {
+        height: 55px;
+      }
+      .back-to-menu {
+        color: white;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .back-to-menu:hover {
+        text-decoration: underline;
+      }
+
+      /* === CART LAYOUT === */
+      .cart-wrapper {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: 30px;
+      }
+
+      .cart-main {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .cart-main h2 {
+        color: var(--red);
+        font-weight: 900;
+        margin-bottom: 25px;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 15px;
+      }
+
+      /* Chi tiết từng món */
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px dashed #eee;
+      }
+
+      .item-info h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--black);
+      }
+      .item-info p {
+        color: var(--red);
+        font-weight: 900;
+        margin-top: 5px;
+      }
+
+      .remove-btn {
+        background: #fff0f1;
+        color: var(--red);
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .remove-btn:hover {
+        background: var(--red);
+        color: white;
+      }
+
+      /* Tổng kết đơn hàng */
+      .cart-summary {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        height: fit-content;
+        position: sticky;
+        top: 20px;
+      }
+
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        font-weight: 500;
+      }
+
+      .summary-total {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 2px solid #eee;
+        font-size: 20px;
+        font-weight: 900;
+        color: var(--red);
+      }
+
+      .checkout-btn {
+        width: 100%;
+        background: var(--red);
+        color: white;
+        border: none;
+        padding: 18px;
+        border-radius: 50px;
+        font-weight: 900;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 25px;
+        transition: var(--transition);
+        box-shadow: 0 5px 15px rgba(227, 24, 55, 0.3);
+      }
+      .checkout-btn:hover {
+        background: var(--dark-red);
+        transform: scale(1.02);
+      }
+
+      .empty-cart {
+        text-align: center;
+        padding: 50px 0;
+      }
+      .empty-cart i {
+        font-size: 60px;
+        color: #ddd;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .cart-wrapper {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <div class="logo">
+          <a href="index.html"><img src="images/logo.png" alt="Logo" /></a>
+        </div>
+        <a href="thucdon.html" class="back-to-menu"
+          ><i class="fas fa-arrow-left"></i> TIẾP TỤC MUA SẮM</a
+        >
+      </div>
+    </header>
+
+    <main class="cart-wrapper">
+      <section class="cart-main">
+        <h2>Giỏ hàng của bạn</h2>
+        <div id="cart-items-container"></div>
+      </section>
+
+      <aside class="cart-summary">
+        <h3 style="margin-bottom: 20px">Tóm tắt đơn hàng</h3>
+        <div class="summary-row">
+          <span>Tạm tính:</span>
+          <span id="subtotal">0đ</span>
+        </div>
+        <div class="summary-row">
+          <span>Phí giao hàng:</span>
+          <span style="color: #2ecc71">Miễn phí</span>
+        </div>
+        <div class="summary-total">
+          <span>TỔNG CỘNG:</span>
+          <span id="total-price">0đ</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">
+          THANH TOÁN NGAY
+        </button>
+      </aside>
+    </main>
+
+    <script>
+      // 1. Lấy dữ liệu từ localStorage
+      let cart = JSON.parse(localStorage.getItem("jollibeeCart")) || [];
+
+      function renderCart() {
+        const container = document.getElementById("cart-items-container");
+        const subtotalElement = document.getElementById("subtotal");
+        const totalElement = document.getElementById("total-price");
+
+        if (cart.length === 0) {
+          container.innerHTML = `
+            <div class="empty-cart">
+              <i class="fas fa-shopping-basket"></i>
+              <p>Giỏ hàng đang trống!</p>
+              <br>
+              <a href="thucdon.html" style="color: var(--red); font-weight: bold;">Đến thực đơn ngay</a>
+            </div>
+          `;
+          subtotalElement.innerText = "0đ";
+          totalElement.innerText = "0đ";
+          return;
+        }
+
+        container.innerHTML = "";
+        let total = 0;
+
+        cart.forEach((item, index) => {
+          total += item.price;
+          container.innerHTML += `
+            <div class="cart-item">
+              <div class="item-info">
+                <h3>${item.name}</h3>
+                <p>${item.price.toLocaleString()}đ</p>
+              </div>
+              <button class="remove-btn" onclick="removeItem(${index})">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          `;
+        });
+
+        subtotalElement.innerText = total.toLocaleString() + "đ";
+        totalElement.innerText = total.toLocaleString() + "đ";
+      }
+
+      // 2. Xóa món
+      function removeItem(index) {
+        cart.splice(index, 1); // Xóa 1 phần tử tại vị trí index
+        localStorage.setItem("jollibeeCart", JSON.stringify(cart));
+        renderCart();
+      }
+
+      // 3. Thanh toán
+      function checkout() {
+        if (cart.length === 0) {
+          alert("Giỏ hàng của bạn đang trống!");
+          return;
+        }
+        alert(
+          "Cảm ơn bạn đã đặt hàng tại Jollibee! Đơn hàng của bạn đang được xử lý.",
+        );
+        localStorage.removeItem("jollibeeCart"); // Xóa giỏ hàng sau khi mua
+        window.location.href = "index.html"; // Quay về trang chủ
+      }
+
+      // Khởi chạy khi load trang
+      window.onload = renderCart;
+    </script>
+  </body>
+</html>

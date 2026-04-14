@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khuyến Mãi Hấp Dẫn - Jollibee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --red: #d30d2b;
+        --dark-red: #be122c;
+        --yellow: #ffc107;
+        --white: #ffffff;
+        --bg: #f8f9fa;
+        --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: #333;
+      }
+
+      /* === HEADER === */
+      header {
+        background-color: var(--red);
+        padding: 15px 10%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo img {
+        height: 55px;
+      }
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 10px;
+      }
+      .nav-link {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 900;
+        font-size: 14px;
+        padding: 10px 20px;
+        border-radius: 50px;
+        transition: var(--transition);
+        text-transform: uppercase;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        background: white;
+        color: var(--red);
+      }
+
+      /* === PROMO HERO === */
+      .promo-hero {
+        background: linear-gradient(135deg, var(--red), var(--dark-red));
+        padding: 60px 10%;
+        text-align: center;
+        color: white;
+      }
+      .promo-hero h1 {
+        font-size: 40px;
+        font-weight: 900;
+        margin-bottom: 10px;
+      }
+      .promo-hero p {
+        font-size: 18px;
+        opacity: 0.9;
+      }
+
+      /* === PROMO GRID === */
+      .promo-container {
+        padding: 50px 10%;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .promo-card {
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        transition: var(--transition);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      .promo-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .promo-badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: var(--yellow);
+        color: var(--red);
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-weight: 900;
+        font-size: 12px;
+        z-index: 1;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .promo-img {
+        width: 100%;
+        height: 220px;
+        overflow: hidden;
+      }
+      .promo-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+      }
+      .promo-card:hover .promo-img img {
+        transform: scale(1.1);
+      }
+
+      .promo-content {
+        padding: 25px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .promo-content h3 {
+        color: var(--red);
+        font-size: 22px;
+        font-weight: 900;
+        margin-bottom: 15px;
+        line-height: 1.3;
+      }
+      .promo-content p {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
+      .promo-footer {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+        border-top: 1px dashed #eee;
+      }
+      .promo-date {
+        font-size: 12px;
+        color: #999;
+        font-weight: 500;
+      }
+      .btn-detail {
+        background: var(--red);
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-weight: 900;
+        font-size: 12px;
+        transition: 0.3s;
+      }
+      .btn-detail:hover {
+        background: var(--yellow);
+        color: var(--red);
+      }
+
+      /* === FOOTER === */
+      footer {
+        background: var(--dark-red);
+        color: white;
+        padding: 40px 10%;
+        text-align: center;
+        margin-top: 50px;
+      }
+
+      @media (max-width: 768px) {
+        .promo-container {
+          grid-template-columns: 1fr;
+          padding: 30px 5%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <div class="logo">
+          <a href="index.html"><img src="images/logo.png" alt="Jollibee" /></a>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html" class="nav-link">TRANG CHỦ</a></li>
+            <li><a href="thucdon.html" class="nav-link">THỰC ĐƠN</a></li>
+            <li>
+              <a href="khuyenmai.html" class="nav-link active">KHUYẾN MÃI</a>
+            </li>
+            <li><a href="dichvu.html" class="nav-link">DỊCH VỤ</a></li>
+            <li><a href="cuahang.html" class="nav-link">CỬA HÀNG</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section class="promo-hero">
+      <h1>ƯU ĐÃI ĐỘC QUYỀN</h1>
+      <p>Săn ngay deal hời, thưởng thức món ngon cùng Jollibee!</p>
+    </section>
+
+    <main class="promo-container">
+      <div class="promo-card">
+        <span class="promo-badge">HOT DEAL</span>
+        <div class="promo-img">
+          <img src="images/chaypho.png" alt="Khuyến mãi" />
+        </div>
+        <div class="promo-content">
+          <h3>COMBO GÀ GIÒN "CHẤY PHỐ" CHỈ 99K</h3>
+          <p>
+            Tận hưởng 2 miếng gà giòn cay, 1 khoai tây chiên vừa và 1 nước ngọt
+            mát lạnh. Tiết kiệm ngay 30% so với mua lẻ.
+          </p>
+          <div class="promo-footer">
+            <span class="promo-date"
+              ><i class="far fa-clock"></i> Hết hạn: 31/12/2026</span
+            >
+            <a href="#" class="btn-detail">CHI TIẾT</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <span class="promo-badge">MỚI</span>
+        <div class="promo-img">
+          <img src="images/mytangmy.png" alt="Khuyến mãi" />
+        </div>
+        <div class="promo-content">
+          <h3>MUA 1 TẶNG 1 MỲ Ý JOLLY</h3>
+          <p>
+            Áp dụng cho khách hàng đặt qua App Jollibee vào mỗi thứ 3 hàng tuần.
+            Ăn thỏa thích, không lo về giá!
+          </p>
+          <div class="promo-footer">
+            <span class="promo-date"
+              ><i class="far fa-clock"></i> Hết hạn: 30/06/2026</span
+            >
+            <a href="#" class="btn-detail">CHI TIẾT</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <span class="promo-badge">ƯU ĐÃI APP</span>
+        <div class="promo-img">
+          <img src="images/50k.png" alt="Khuyến mãi" />
+        </div>
+        <div class="promo-content">
+          <h3>GIẢM 50K CHO ĐƠN HÀNG ĐẦU TIÊN</h3>
+          <p>
+            Nhập mã "JOLLINEW" để được giảm trực tiếp 50.000đ cho hóa đơn từ
+            200.000đ khi đặt hàng lần đầu qua ứng dụng.
+          </p>
+          <div class="promo-footer">
+            <span class="promo-date"
+              ><i class="far fa-clock"></i> Hết hạn: 15/05/2026</span
+            >
+            <a href="#" class="btn-detail">CHI TIẾT</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>2026 Jollibee Việt Nam. Tất cả quyền được bảo lưu.</p>
+    </footer>
+  </body>
+</html>

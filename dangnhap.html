@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Nhập | Jollibee Clone</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="auth-wrapper">
+      <div class="auth-container">
+        <div class="auth-image">
+          <img src="images/logo.png" alt="Logo" />
+        </div>
+
+        <div class="auth-box">
+          <div class="logo">
+            <img src="images/logo.png" alt="Logo" />
+          </div>
+          <h2>Chào mừng bạn trở lại!</h2>
+          <p class="subtitle">Đăng nhập để nhận nhiều ưu đãi hấp dẫn</p>
+
+          <form id="loginForm">
+            <div class="input-group">
+              <label for="loginUser">Tên đăng nhập / Email</label>
+              <input
+                type="text"
+                id="loginUser"
+                placeholder="Nhập email hoặc tên tài khoản"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="loginPass">Mật khẩu</label>
+              <input
+                type="password"
+                id="loginPass"
+                placeholder="Nhập mật khẩu"
+                required
+              />
+            </div>
+
+            <div class="forgot-pass">
+              <a href="#">Quên mật khẩu?</a>
+            </div>
+
+            <button type="submit" class="auth-btn">ĐĂNG NHẬP</button>
+          </form>
+
+          <div class="auth-footer">
+            <p>Chưa có tài khoản? <a href="dangky.html">Đăng ký ngay</a></p>
+            <p>
+              <a href="index.html" class="back-home">← Quay lại trang chủ</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("loginForm").onsubmit = function (e) {
+        e.preventDefault();
+        const userInp = document.getElementById("loginUser").value.trim();
+        const passInp = document.getElementById("loginPass").value.trim();
+
+        const users =
+          JSON.parse(localStorage.getItem("danhSachNguoiDung")) || [];
+        const foundUser = users.find(
+          (u) => u.username === userInp && u.password === passInp,
+        );
+
+        if (foundUser) {
+          alert("Đăng nhập thành công! Chào mừng " + foundUser.username);
+          sessionStorage.setItem("userHienTai", JSON.stringify(foundUser));
+          window.location.href = "index.html";
+        } else {
+          alert("Tài khoản không tồn tại hoặc sai mật khẩu!");
+        }
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang Chủ - Jollibee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      /* === BIẾN MÀU CHỦ ĐẠO === */
+      :root {
+        --red: #d30d2b;
+        --dark-red: #be122c;
+        --yellow: #ffc107;
+        --white: #ffffff;
+        --gray: #f8f9fa;
+        --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+
+      /* === THIẾT LẬP CHUNG === */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+
+      body {
+        background-color: var(--white);
+        color: #333;
+        overflow-x: hidden;
+      }
+
+      /* === 1. TOP BAR ĐĂNG NHẬP === */
+      #auth-section {
+        background-color: #222;
+        padding: 10px 10%;
+        text-align: right;
+        border-bottom: 2px solid var(--yellow);
+      }
+
+      #auth-section a,
+      #auth-section span {
+        color: var(--white);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      #auth-section b {
+        color: var(--yellow);
+      }
+
+      /* === 2. HEADER & NAV === */
+      header {
+        background-color: var(--red);
+        padding: 15px 10%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo img {
+        height: 65px;
+        transition: var(--transition);
+      }
+      .logo img:hover {
+        transform: scale(1.05);
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 10px;
+      }
+
+      .nav-link {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 900;
+        font-size: 14px;
+        padding: 12px 25px;
+        border-radius: 50px;
+        transition: var(--transition);
+        text-transform: uppercase;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background-color: var(--white);
+        color: var(--red);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* === 3. SECTION ĂN GÌ HÔM NAY === */
+      .what-to-eat {
+        padding: 80px 10%;
+        background: linear-gradient(to bottom, #fff, #fdf2f2);
+      }
+
+      .eat-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 2.5fr;
+        gap: 30px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .eat-hero-card {
+        background-color: var(--red);
+        border-radius: 40px;
+        padding: 50px 30px;
+        color: var(--white);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 20px 40px rgba(227, 24, 55, 0.25);
+        transition: var(--transition);
+      }
+
+      .eat-hero-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .hero-icon {
+        width: 90px;
+        margin-bottom: 25px;
+      }
+
+      .eat-hero-card h2 {
+        font-size: 32px;
+        font-weight: 900;
+        margin-bottom: 20px;
+        line-height: 1.2;
+      }
+
+      .eat-hero-card p {
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+
+      .btn-order-now {
+        background-color: var(--yellow);
+        color: var(--red);
+        padding: 15px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 900;
+        font-size: 14px;
+        transition: var(--transition);
+        box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+      }
+
+      .btn-order-now:hover {
+        background-color: var(--white);
+        transform: scale(1.1);
+      }
+
+      .eat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+      }
+
+      .eat-card {
+        position: relative;
+        border-radius: 35px;
+        overflow: hidden;
+        height: 450px;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .eat-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s ease;
+      }
+
+      .eat-card:hover img {
+        transform: scale(1.15);
+      }
+
+      .card-label {
+        position: absolute;
+        bottom: 25px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+      }
+
+      .card-label span {
+        background-color: var(--red);
+        color: var(--white);
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        transition: var(--transition);
+      }
+
+      .eat-card:hover .card-label span {
+        background-color: var(--yellow);
+        color: var(--red);
+      }
+
+      /* === 4. FOOTER === */
+      footer {
+        background-color: var(--dark-red);
+        color: var(--white);
+        padding: 60px 10% 30px;
+        margin-top: 50px;
+      }
+
+      .footer-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 40px;
+      }
+
+      .footer-info p {
+        margin-bottom: 8px;
+        font-size: 14px;
+        opacity: 0.8;
+      }
+
+      .hotline-box {
+        text-align: center;
+      }
+      .hotline-box a {
+        font-size: 36px;
+        color: var(--yellow);
+        text-decoration: none;
+        font-weight: 900;
+      }
+      .delivery-tag {
+        background: var(--white);
+        color: var(--red);
+        padding: 5px 20px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        display: inline-block;
+        margin-top: 5px;
+      }
+
+      @media (max-width: 1024px) {
+        .eat-wrapper {
+          grid-template-columns: 1fr;
+        }
+        .eat-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="auth-section">
+      <div id="user-info">
+        <a href="dangnhap.html"
+          ><i class="fas fa-user-circle"></i> ĐĂNG NHẬP / ĐĂNG KÝ</a
+        >
+      </div>
+    </div>
+
+    <header>
+      <div class="header-container">
+        <div class="logo">
+          <a href="index.html">
+            <img src="images/logo.png" alt="Jollibee Logo" />
+          </a>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html" class="nav-link active">Trang Chủ</a></li>
+            <li><a href="thucdon.html" class="nav-link">Thực Đơn</a></li>
+            <li><a href="khuyenmai.html" class="nav-link">Khuyến Mãi</a></li>
+            <li><a href="dichvu.html" class="nav-link">Dịch Vụ</a></li>
+            <li><a href="cuahang.html" class="nav-link">Cửa Hàng</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section class="what-to-eat">
+      <div class="eat-wrapper">
+        <div class="eat-hero-card">
+          <img src="images/logo.png" alt="Icon" class="hero-icon" />
+          <h2>ĂN GÌ<br />HÔM NAY?</h2>
+          <p>
+            Thực đơn Jollibee đa dạng và phong phú, luôn sẵn sàng phục vụ những
+            món ngon nóng hổi nhất cho bạn và gia đình.
+          </p>
+          <a href="thucdon.html" class="btn-order-now">XEM THỰC ĐƠN NGAY</a>
+        </div>
+
+        <div class="eat-grid">
+          <div class="eat-card" onclick="location.href = 'thucdon.html'">
+            <img src="images/gabanner.png" alt="Gà Giòn Vui Vẻ" />
+            <div class="card-label">
+              <span>Gà Giòn Vui Vẻ</span>
+            </div>
+          </div>
+
+          <div class="eat-card" onclick="location.href = 'thucdon.html'">
+            <img src="images/gacaybanner.png" alt="Gà Sốt Cay" />
+            <div class="card-label">
+              <span>Gà Sốt Cay</span>
+            </div>
+          </div>
+
+          <div class="eat-card" onclick="location.href = 'thucdon.html'">
+            <img src="images/mybanner.png" alt="Mỳ Ý Jolly" />
+            <div class="card-label">
+              <span>Mỳ Ý Sốt Bò Bằm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-flex">
+        <div class="footer-info">
+          <img
+            src="images/logo.png"
+            alt="Logo"
+            height="50"
+            style="margin-bottom: 20px"
+          />
+          <p><strong>CÔNG TY TNHH JOLLIBEE VIỆT NAM</strong></p>
+          <p>Địa chỉ: 152 Điện Biên Phủ, P. 25, Q. Bình Thạnh, TP. HCM</p>
+          <p>Điện thoại: (028) 39309168 - MST: 0303883266</p>
+        </div>
+        <div class="hotline-box">
+          <a href="tel:19001533">1900-8386</a><br />
+          <div class="delivery-tag">GIAO HÀNG TẬN NƠI</div>
+        </div>
+      </div>
+      <p
+        style="
+          text-align: center;
+          margin-top: 30px;
+          font-size: 12px;
+          opacity: 0.5;
+        "
+      >
+        © 2024 Jollibee Vietnam. All rights reserved.
+      </p>
+    </footer>
+
+    <script>
+      window.onload = function () {
+        const userJSON = sessionStorage.getItem("userHienTai");
+        if (userJSON) {
+          const user = JSON.parse(userJSON);
+          const authBox = document.getElementById("user-info");
+          authBox.innerHTML = `
+                    <span>Xin chào, <b>${user.username}</b></span>
+                    <a href="#" onclick="logout()" style="margin-left: 15px; color: #ffc107;">[Thoát]</a>
+                `;
+        }
+      };
+
+      function logout() {
+        sessionStorage.removeItem("userHienTai");
+        window.location.reload();
+      }
+    </script>
+  </body>
+</html>

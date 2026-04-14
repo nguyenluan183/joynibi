@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Ký Tài Khoản | Jollibee Vietnam</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="auth-wrapper">
+      <div class="auth-container">
+        <div class="auth-banner">
+          <img src="images/0.jpg" alt="Jollibee Banner" />
+        </div>
+
+        <div class="auth-box">
+          <div class="logo">
+            <img src="images/logo.png" alt="Jollibee Logo" />
+          </div>
+          <h2>Tạo Tài Khoản</h2>
+          <p class="subtitle">Chào mừng bạn đến với gia đình Jollibee!</p>
+
+          <form id="registerForm">
+            <div class="input-group">
+              <label for="regUser"
+                ><i class="fa-solid fa-envelope"></i> Email / Tên tài
+                khoản</label
+              >
+              <input
+                type="text"
+                id="regUser"
+                placeholder="Nhập địa chỉ email của bạn"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="regPass"
+                ><i class="fa-solid fa-lock"></i> Mật khẩu</label
+              >
+              <input
+                type="password"
+                id="regPass"
+                placeholder="Tối thiểu 6 ký tự"
+                required
+              />
+            </div>
+
+            <div class="terms">
+              <input type="checkbox" id="agree" required />
+              <label for="agree"
+                >Tôi đồng ý với <a href="#">Điều khoản sử dụng</a></label
+              >
+            </div>
+
+            <button type="submit" class="auth-btn">ĐĂNG KÝ NGAY</button>
+          </form>
+
+          <div class="auth-footer">
+            <p>Bạn đã có tài khoản? <a href="dangnhap.html">Đăng nhập</a></p>
+            <hr />
+            <a href="index.html" class="back-home"
+              ><i class="fa-solid fa-arrow-left"></i> Quay về trang chủ</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("registerForm").onsubmit = function (e) {
+        e.preventDefault();
+        const userVal = document.getElementById("regUser").value.trim();
+        const passVal = document.getElementById("regPass").value.trim();
+
+        let users = JSON.parse(localStorage.getItem("danhSachNguoiDung")) || [];
+        const isExist = users.some((u) => u.username === userVal);
+
+        if (isExist) {
+          alert("Tài khoản này đã được sử dụng. Vui lòng thử lại!");
+          return;
+        }
+
+        users.push({ username: userVal, password: passVal });
+        localStorage.setItem("danhSachNguoiDung", JSON.stringify(users));
+
+        // Hi ứng chuyển trang mượt mà
+        document.querySelector(".auth-box").style.opacity = "0.5";
+        alert("Chúc mừng! Đăng ký thành công.");
+        window.location.href = "dangnhap.html";
+      };
+    </script>
+  </body>
+</html>
